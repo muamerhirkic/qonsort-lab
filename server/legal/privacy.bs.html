@@ -1,0 +1,36 @@
+<!-- PREDLOŽAK: prije objave neka ga pregleda pravnik. Polja u {{ }} popunjavaju se iz config.php. -->
+<h1>Politika privatnosti</h1>
+<p>Ova politika objašnjava koje podatke obrađuje platforma Qonsort Lab ({{site_url}}), zašto, koliko dugo i koja prava imate.</p>
+<h2>1. Ko smo</h2>
+<p>Platformom upravlja <b>{{operator_name}}</b>, {{operator_address}} („operater“). Kontakt za pitanja o privatnosti: <b>{{operator_email}}</b>.</p>
+<h2>2. Dvije različite uloge</h2>
+<ul>
+<li><b>Nalozi istraživača.</b> Za podatke o istraživačima koji se registruju operater je <i>kontrolor</i>.</li>
+<li><b>Podaci učesnika studija.</b> Studiju vodi istraživač i on je <i>kontrolor</i> podataka svojih učesnika: on određuje svrhu, pravni osnov, tekst pristanka i rok čuvanja. Operater je <i>obrađivač</i> koji te podatke obrađuje samo po uputama istraživača, prema Ugovoru o obradi podataka. Pitanja o konkretnoj studiji upućujte istraživaču čiji je kontakt naveden u pristanku.</li>
+</ul>
+<h2>3. Koje podatke obrađujemo</h2>
+<p><b>Istraživači:</b> ime i prezime, e-mail, institucija (neobavezno), lozinka (čuva se samo kao kriptografski otisak), vrijeme i verzija prihvaćenih dokumenata, te projekti koje istraživač napravi.</p>
+<p><b>Učesnici:</b> raspored izjava (Q-sort), pred-sortiranje, komentari i odgovori na pitanja koja je istraživač postavio (uključujući demografska, ako ih istraživač traži), vrijeme početka, pristanka i predaje, potvrda dobi, tačan tekst pristanka koji je učesnik vidio i njegov otisak (SHA-256), te za nezavršene pokušaje samo vrijeme početka i zadnji dostignuti korak, bez odgovora. Učesnici se ne registruju i platforma ne traži njihovo ime ni e-mail.</p>
+<p><b>Ne prikupljamo:</b> IP adrese (za zaštitu od zloupotrebe koristi se samo dnevno promjenjiv kriptografski otisak IP adrese koji se briše nakon 24 sata), podatke o uređaju ili pregledniku, kolačiće za praćenje, analitiku ni oglase. Fontovi i sve datoteke učitavaju se s našeg servera, bez usluga trećih strana.</p>
+<h2>4. Pravni osnov</h2>
+<ul>
+<li>Nalozi istraživača: izvršenje ugovora o korištenju usluge (čl. 6(1)(b) GDPR) i legitimni interes za sigurnost platforme (čl. 6(1)(f)).</li>
+<li>Podaci učesnika: pravni osnov određuje istraživač kao kontrolor. Najčešće je to pristanak (čl. 6(1)(a)) i/ili zadatak u javnom interesu, uz zaštitne mjere za naučno istraživanje (čl. 89).</li>
+</ul>
+<h2>5. Kolačići i lokalna pohrana</h2>
+<p>Prijavljeni istraživači dobijaju jedan sesijski kolačić, neophodan za prijavu; briše se zatvaranjem preglednika ili odjavom. Učesnicima se ne postavlja nijedan kolačić. U pregledniku učesnika (lokalna pohrana) čuvaju se samo: odabrani jezik, nezavršen odgovor da bi se mogao nastaviti (najduže 7 dana, briše se predajom ili odustajanjem) i nasumični identifikator koji sprječava dvostruko učešće.</p>
+<h2>6. Gdje se podaci čuvaju</h2>
+<p>Podaci se čuvaju na serverima firme {{hosting_provider}} ({{hosting_location}}). Ako se serveri nalaze izvan EU/EEP, prijenos se zasniva na odgovarajućim zaštitnim mjerama propisanim zakonom.</p>
+<h2>7. Koliko dugo</h2>
+<ul>
+<li>Nalog istraživača i njegovi projekti: dok ih istraživač ne obriše. Brisanjem naloga trajno se brišu nalog, svi projekti i svi odgovori.</li>
+<li>Odgovori učesnika i zapisi o odustajanju: automatski se brišu po isteku roka koji istraživač odabere (6-60 mjeseci od predaje), ili ranije ako ih istraživač obriše.</li>
+<li>Zapisi za zaštitu od zloupotrebe: 24 sata.</li>
+<li>Rezervne kopije hosting firme mogu sadržavati obrisane podatke do isteka njihovog ciklusa, nakon čega se prepisuju.</li>
+</ul>
+<h2>8. Vaša prava</h2>
+<p>Imate pravo na pristup, ispravku, brisanje, ograničenje obrade, prenosivost podataka, prigovor i povlačenje pristanka u bilo kom trenutku (bez uticaja na zakonitost ranije obrade). <b>Učesnici</b> ostvaruju prava kod istraživača, navođenjem šifre odgovora koju su dobili na kraju studije; operater pomaže istraživaču u tome. <b>Istraživači</b> se obraćaju operateru na {{operator_email}}. Imate pravo podnijeti pritužbu nadležnom nadzornom tijelu za zaštitu podataka (u BiH: Agencija za zaštitu ličnih/osobnih podataka; u EU: nadzorno tijelo države vašeg boravišta).</p>
+<h2>9. Sigurnost</h2>
+<p>Veza je šifrovana (HTTPS), lozinke se čuvaju samo kao otisci, pristup podacima studije ima isključivo istraživač koji ju je napravio, a broj pokušaja prijave i slanja je ograničen.</p>
+<h2>10. Izmjene</h2>
+<p>O bitnim izmjenama ove politike registrovani istraživači biće obaviješteni e-mailom ili na platformi.</p>

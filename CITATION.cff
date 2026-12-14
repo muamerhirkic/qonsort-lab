@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use Qonsort Lab in your research, please cite it as below."
+type: software
+title: "Qonsort Lab: Free online tool for Q methodology"
+version: 1.3.0
+date-released: 2026-12-14
+license: MIT
+url: "https://qonsortlab.com"
+authors:
+  - family-names: "Hirkić"
+    given-names: "Muamer"
+    affiliation: "University of Sarajevo"
+    orcid: "https://orcid.org/0000-0002-6071-3657"
+abstract: >-
+  Qonsort Lab is a free web application for Q methodology. Researchers set up
+  a Q-set and a forced or free distribution grid, share one link with participants, and
+  collect consent, pre-sorts, Q-sorts and post-sort comments online. The
+  built-in analysis follows the R package qmethod: Pearson correlations,
+  principal components or Brown's centroid extraction, varimax and manual
+  rotation, automatic flagging, weighted factor scores, factor arrays, and
+  distinguishing and consensus statements, a crib sheet per factor, figures,
+  Excel and CSV export, and an R script that reproduces each analysis. Results
+  are identical to qmethod 1.8.4 in 213 tested analyses.
+keywords:
+  - Q methodology
+  - Q-sort
+  - subjectivity
+  - factor analysis
+  - online survey
+  - research software

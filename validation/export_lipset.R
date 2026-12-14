@@ -1,0 +1,5 @@
+# Writes lipset.json from the Lipset dataset that ships with qmethod (Zabala, 2014)
+suppressMessages({library(qmethod); library(jsonlite)})
+data(lipset); X <- t(as.matrix(lipset[[1]]))
+write_json(list(X = unname(X)), 'lipset.json')
+cat('lipset.json:', nrow(X), 'Q-sorts x', ncol(X), 'statements\n')

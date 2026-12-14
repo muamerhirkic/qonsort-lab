@@ -1,0 +1,36 @@
+<!-- TEMPLATE: have a lawyer review it before publishing. Fields in {{ }} come from config.php. -->
+<h1>Privacy policy</h1>
+<p>This policy explains what data the Qonsort Lab platform ({{site_url}}) processes, why, for how long, and what rights you have.</p>
+<h2>1. Who we are</h2>
+<p>The platform is run by <b>{{operator_name}}</b>, {{operator_address}} (“operator”). Privacy contact: <b>{{operator_email}}</b>.</p>
+<h2>2. Two different roles</h2>
+<ul>
+<li><b>Researcher accounts.</b> For data about researchers who register, the operator is the <i>controller</i>.</li>
+<li><b>Study participants’ data.</b> Each study is run by a researcher, who is the <i>controller</i> of their participants’ data: they decide the purpose, legal basis, consent text and retention period. The operator is a <i>processor</i> that handles this data only on the researcher’s instructions, under the Data Processing Agreement. Questions about a specific study should go to the researcher named in its consent text.</li>
+</ul>
+<h2>3. What data we process</h2>
+<p><b>Researchers:</b> name, e-mail, institution (optional), password (stored only as a cryptographic hash), time and version of accepted documents, and the studies they create.</p>
+<p><b>Participants:</b> the arrangement of statements (Q-sort), pre-sort piles, comments and answers to questions set by the researcher (including demographic ones, if the researcher asks them), start, consent and submission times, age confirmation, the exact consent text shown and its SHA-256 fingerprint, and for unfinished attempts only the start time and last step reached, never answers. Participants do not register and the platform does not ask for their name or e-mail.</p>
+<p><b>We do not collect:</b> IP addresses (abuse protection uses only a daily-rotating cryptographic hash of the IP, deleted after 24 hours), device or browser data, tracking cookies, analytics or ads. Fonts and all files load from our own server, with no third-party services.</p>
+<h2>4. Legal basis</h2>
+<ul>
+<li>Researcher accounts: performance of the service contract (Art. 6(1)(b) GDPR) and legitimate interest in platform security (Art. 6(1)(f)).</li>
+<li>Participants’ data: the legal basis is set by the researcher as controller. This is usually consent (Art. 6(1)(a)) and/or a task in the public interest, with the safeguards for scientific research (Art. 89).</li>
+</ul>
+<h2>5. Cookies and local storage</h2>
+<p>Signed-in researchers receive one session cookie, strictly necessary for signing in; it is removed when the browser closes or on sign-out. Participants receive no cookies. In the participant’s browser (local storage) we keep only: the chosen language, an unfinished response so it can be resumed (at most 7 days; removed on submission or withdrawal), and a random identifier that prevents taking part twice.</p>
+<h2>6. Where data is stored</h2>
+<p>Data is stored on servers of {{hosting_provider}} ({{hosting_location}}). If the servers are outside the EU/EEA, transfers rely on the appropriate safeguards required by law.</p>
+<h2>7. How long</h2>
+<ul>
+<li>Researcher account and studies: until the researcher deletes them. Deleting the account permanently deletes the account, all studies and all responses.</li>
+<li>Participant responses and dropout records: deleted automatically when the period chosen by the researcher ends (6-60 months after submission), or earlier if the researcher deletes them.</li>
+<li>Abuse-protection records: 24 hours.</li>
+<li>The hosting provider’s backups may contain deleted data until their cycle ends, after which they are overwritten.</li>
+</ul>
+<h2>8. Your rights</h2>
+<p>You have the right of access, rectification, erasure, restriction, data portability, objection, and to withdraw consent at any time (without affecting earlier lawful processing). <b>Participants</b> exercise their rights with the researcher, quoting the response code shown at the end of the study; the operator assists the researcher. <b>Researchers</b> contact the operator at {{operator_email}}. You may lodge a complaint with the competent data protection supervisory authority.</p>
+<h2>9. Security</h2>
+<p>Connections are encrypted (HTTPS), passwords are stored only as hashes, study data is accessible only to the researcher who created the study, and sign-in and submission attempts are rate-limited.</p>
+<h2>10. Changes</h2>
+<p>Registered researchers will be informed of material changes to this policy by e-mail or on the platform.</p>
