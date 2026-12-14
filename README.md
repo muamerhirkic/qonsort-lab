@@ -27,8 +27,11 @@ Qonsort Lab was compared with the R package `qmethod` 1.8.4 (R 4.3.3, psych 2.4.
 Loadings, flags, z-scores (difference below 1e-9), factor arrays, significance levels for every pair of factors and consensus statements are identical in all 213 analyses. To repeat the comparison (needs R with qmethod and jsonlite, Node.js, Python 3 with numpy):
 
 ```
-sh validation/run_all.sh
+npm test                    # unit tests and 70 stored qmethod results, about 1 second
+sh validation/run_all.sh    # full comparison with R qmethod, 213 analyses
 ```
+
+Both run automatically on GitHub Actions for every change (`.github/workflows/ci.yml`).
 
 The script stops with an error if any result differs. A description of every computational step is on [qonsortlab.com/methods](https://qonsortlab.com/methods/).
 
@@ -42,6 +45,17 @@ node build.js        # writes index.html (single-file preview) and dist/qonsort/
 `python3 prerender.py` (needs Playwright) then writes static copies of the information pages for search engines. `dist/qonsort/` runs on ordinary PHP 8.1+ hosting with SQLite or MySQL. See `server/UPUTSTVO.md` (BHS) or `server/INSTALL_EN.md`. Copy `config.sample.php` to `config.php` and fill it in; never publish `config.php`.
 
 The legal documents in `server/legal/` are templates and must be reviewed by a lawyer before use.
+
+## Documentation
+
+- [Methods and validation](https://qonsortlab.com/methods/): every computational step and its R equivalent
+- [docs/qstats-api.md](docs/qstats-api.md): API of the statistical core, usable on its own in Node.js or the browser
+- [docs/architecture.md](docs/architecture.md): repository layout, how the parts fit together, release steps
+- `server/INSTALL_EN.md` and `server/UPUTSTVO.md`: installing your own copy
+
+## Contributing and support
+
+Contributions, bug reports and questions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and [SUPPORT.md](SUPPORT.md). Please report security problems privately (see [SECURITY.md](SECURITY.md)). This project follows a [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## How to cite
 

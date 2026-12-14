@@ -1,13 +1,18 @@
 {
   "name": "qonsort-lab",
   "version": "1.3.0",
-  "description": "Free online tool for Q methodology",
+  "description": "Free online tool for Q methodology: data collection and analysis validated against R qmethod",
   "license": "MIT",
   "author": "Muamer Hirkić",
   "homepage": "https://qonsortlab.com",
+  "main": "qstats.js",
+  "files": ["qstats.js"],
+  "keywords": ["q-methodology", "q-sort", "qmethod", "factor-analysis", "subjectivity"],
+  "engines": { "node": ">=18" },
   "scripts": {
-    "build": "node build.js",
-    "validate": "sh validation/run_all.sh"
+    "test": "node --test",
+    "validate": "sh validation/run_all.sh",
+    "build": "node build.js"
   },
   "devDependencies": {
     "@fontsource/plus-jakarta-sans": "5.3.0"

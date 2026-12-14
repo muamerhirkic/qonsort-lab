@@ -37,7 +37,7 @@ Ovaj paket je kompletna web aplikacija za Q metodologiju: registracija istraživ
    - podatke operatera (`operator_name`, `operator_email`, `operator_address`): to ste vi ili vaša organizacija; ovi podaci se ispisuju u pravnim dokumentima;
    - `hosting_provider` i `hosting_location`: naziv hosting firme i država servera;
    - `site_url` (npr. `https://qonsortlab.org`) i `mail_from` (npr. `no-reply@qonsortlab.org`);
-   - slanje e-maila preko SMTP-a (preporučeno, da potvrde i resetovanje lozinke ne idu u spam): `smtp_host`, `smtp_port`, `smtp_secure`, `smtp_user`, `smtp_pass`. Na Hetzneru: `mail.your-server.de`, port `465`, `'ssl'`, korisnik je puna adresa sandučeta. `mail_from` mora biti ta ista adresa;
+   - slanje e-maila preko SMTP-a (preporučeno, da potvrde i resetovanje lozinke ne idu u spam): `smtp_host`, `smtp_port`, `smtp_secure`, `smtp_user`, `smtp_pass`. Na Hetzneru: `mail.your-server.de`, port `587`, `'tls'` (port 465 Hetzner odbija sa web hostinga), korisnik je puna adresa sandučeta. `mail_from` mora biti ta ista adresa;
    - `require_verification` => `true`: novi istraživači moraju potvrditi e-mail prije prve prijave.
 5. **Baza**:
    - *SQLite (preporučeno, nema podešavanja):* ništa ne radite, baza se sama napravi u `data/`. Ako hosting dozvoljava, bolje je bazu staviti **izvan** `public_html` (npr. `'db_dsn' => 'sqlite:/home/KORISNIK/qonsort-data/qonsort.sqlite'`), i taj folder napraviti ručno.

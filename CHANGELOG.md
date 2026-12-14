@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+- Tests: unit tests for the statistical core and 70 stored results of R qmethod 1.8.4 (`npm test`).
+- Continuous integration on GitHub Actions: unit tests on Node 18, 20 and 22, build and PHP syntax check, and the full comparison with R qmethod (213 analyses).
+- `qstats.js` checks its input and gives readable error messages; exposes `version` and `check`.
+- Documentation: API of the statistical core (`docs/qstats-api.md`), architecture and developer guide (`docs/architecture.md`).
+- Community files: CONTRIBUTING, Code of Conduct, SUPPORT, SECURITY, issue and pull request templates.
+- Installation guides and `config.sample.php` now use SMTP port 587 with STARTTLS (port 465 is refused from Hetzner web hosting).
+- JOSS paper draft in `paper/` with a workflow that builds the PDF.
+
 ## 1.3.0 (2026-12-14)
 - New: free (non-forced) distribution. The grid is a suggestion; participants may put more or fewer statements in a column, on computers and phones. Factor arrays use the study grid, as `qmethod(forced = FALSE, distribution = ...)`. The distribution type locks once responses exist; the grid shape stays editable for free studies.
 - Import: studies whose sorts share no distribution are imported as free distribution with a suggested quasi-normal grid.

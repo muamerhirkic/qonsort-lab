@@ -24,10 +24,10 @@ return [
   'mail_from_name' => 'Qonsort Lab',
 
   /* Sending e-mail through your mailbox (recommended, keeps e-mails out of spam).
-     Hetzner: server mail.your-server.de, port 465, 'ssl', user = the full mailbox address. Leave smtp_host '' to use PHP mail(). */
+     Hetzner: server mail.your-server.de, port 587, 'tls' (port 465 is refused from Hetzner web hosting), user = the full mailbox address. Leave smtp_host '' to use PHP mail(). */
   'smtp_host'   => '',
-  'smtp_port'   => 465,
-  'smtp_secure' => 'ssl',
+  'smtp_port'   => 587,
+  'smtp_secure' => 'tls',
   'smtp_user'   => '',
   'smtp_pass'   => '',
 

@@ -1,7 +1,9 @@
-/* Qonsort Lab statistics. Follows R qmethod (Zabala 2014, v1.8) step by step:
-   cor (Pearson) → PCA via psych::principal or centroid (Brown 1980, qmethod::centroid) →
-   stats::varimax (Kaiser normalisation, eps 1e-5) → optional manual rotations →
-   qflag → qzscores (weights f/(1-f²), z with sample SD, tie handling) → qfcharact → qdc. */
+/* Qonsort Lab statistics (qstats.js). Dependency-free; runs in the browser and in Node.js.
+   Follows the R package qmethod 1.8.4 (Zabala 2014) step by step:
+   cor (Pearson) → PCA as psych::principal, or centroid (Brown 1980) as qmethod's centroid →
+   stats::varimax (Kaiser normalisation, eps 1e-5) → optional manual pairwise rotations →
+   qflag → qzscores (weights a/(1-a²), z with sample SD, qmethod 1.8.4 tie rule) → qfcharact → qdc.
+   API: see docs/qstats-api.md. Validated against qmethod: see validation/ and tests/. */
 const QS = (() => {
   const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
   const sdS = a => { const m = mean(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1)); };
@@ -142,7 +144,22 @@ const QS = (() => {
     const distOf = A.map((_, i) => rows.filter(r => r.dist.includes(i)).map(r => ({ s: r.s, lev: Math.min(...r.cmp.filter(c => c.a === i || c.b === i).map(c => c.lev)) })));
     return { pairs, rows, distOf, consensus: rows.filter(r => r.label === 'consensus').map(r => r.s) };
   }
+  /* Checks the input of run() and throws a TypeError/RangeError with a readable message. */
+  function check(X, opt) {
+    if (!Array.isArray(X) || X.length < 2) throw new TypeError('X must be an array of at least 2 Q-sorts');
+    const N = Array.isArray(X[0]) ? X[0].length : 0;
+    if (N < 2) throw new TypeError('each Q-sort must be an array of at least 2 statement values');
+    X.forEach((r, i) => { if (!Array.isArray(r) || r.length !== N) throw new TypeError(`Q-sort ${i} has ${Array.isArray(r) ? r.length : 'no'} values, expected ${N}`);
+      if (r.some(v => typeof v !== 'number' || !Number.isFinite(v))) throw new TypeError(`Q-sort ${i} contains a value that is not a finite number`); });
+    if (!opt || typeof opt !== 'object') throw new TypeError('options object is required');
+    if (!Number.isInteger(opt.k) || opt.k < 1 || opt.k > X.length) throw new RangeError(`k must be an integer from 1 to ${X.length} (number of Q-sorts)`);
+    if (opt.method && !['pca', 'centroid'].includes(opt.method)) throw new RangeError("method must be 'pca' or 'centroid'");
+    if (opt.rot && !['varimax', 'none'].includes(opt.rot)) throw new RangeError("rot must be 'varimax' or 'none'");
+    if (!Array.isArray(opt.gridDesc) || opt.gridDesc.length !== N) throw new RangeError(`gridDesc must list the ${N} grid values (one per statement)`);
+    if (opt.gridDesc.some((v, i) => i && v > opt.gridDesc[i - 1])) throw new RangeError('gridDesc must be sorted from highest to lowest');
+  }
   function run(X, opt) {
+    check(X, opt);
     const n = X.length, N = X[0].length, k = opt.k;
     const R = corrMat(X);
     let U, eig;
@@ -179,6 +196,6 @@ const QS = (() => {
     const acorr = A.map(a => A.map(b => corr(a.z, b.z)));
     return { R, U, L, flags, A, D, eig, unrot, ss, expl, h2, acorr, crit: 1.96 / Math.sqrt(N), crit01: 2.58 / Math.sqrt(N), N, n, k };
   }
-  return { corr, corrMat, jacobi, pca, centroid, varimax, rotatePair, autoFlags, scoreArray, qdc, run, mean, sdS };
+  return { corr, corrMat, jacobi, pca, centroid, varimax, rotatePair, autoFlags, scoreArray, qdc, run, check, mean, sdS, version: '1.3.0' };
 })();
 if (typeof module !== 'undefined') module.exports = QS;
